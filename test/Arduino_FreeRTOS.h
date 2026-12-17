@@ -15,15 +15,15 @@ inline void pinMode(int,int){}
 extern int pins[20];
 inline int digitalRead(int p){ return pins[p]; }
 inline void digitalWrite(int p,int x){
-  taskENTER_CRITICAL();
   pins[p]=x;
-  printf("%4lu  D%d=%d\n",xTaskGetTickCount(),p,x);
-  taskEXIT_CRITICAL();
 }
 extern void (*edge)();
 inline void attachInterrupt(int,void (*fn)(),int){edge=fn;}
 struct Console {
   void begin(int){}
+  int availableForWrite(){ return 63; }
+  void print(uint8_t n){ printf("%u",(unsigned)n); }
+  void print(unsigned long n){ printf("%lu",n); }
   void print(char c){ putchar(c); }
   void print(const char* s){ fputs(s,stdout); }
   void println(){ putchar('\n'); }
